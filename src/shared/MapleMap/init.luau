@@ -1,6 +1,5 @@
 --[[
 Written by cinderlucy
-Made for all
 ]]
 
 --!strict

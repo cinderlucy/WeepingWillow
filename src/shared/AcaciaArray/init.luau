@@ -1,6 +1,5 @@
 --[[
 Written by cinderlucy
-Made for all
 ]]
 
 --!strict
@@ -9,11 +8,12 @@ local Settings = require("@self/Settings")
 local LilacLINQ = require("./LilacLINQ")
 local WeepingWillow = require("./WeepingWillow")
 
-export type RawArray<T> = {T}
+export type RawArray = {any}
+export type Array<T> = {T}
 
 local AcaciaArray = {}
 AcaciaArray.__index = AcaciaArray
-AcaciaArray.__newindex = function<T>(self: {[string]: any}, index: number, element: any?)
+AcaciaArray.__newindex = function<T>(self: {[any]: any}, index: number, element: T?)
     if typeof(index) ~= "number" then
         warn(`Index has to be a number`)
         return
@@ -52,7 +52,7 @@ export type AcaciaArrayMetadata = {
 } & WeepingWillow.WeepingWillowBrand
 
 export type AcaciaArray<T> = setmetatable<{
-    ["_Array"]: RawArray<T>,
+    ["_Array"]: Array<T>,
     ["_Metadata"]: AcaciaArrayMetadata,
     [string | number]: any -- Union with string and number is important to allow adding new indexes like Array[1] = 1
 }, typeof(AcaciaArray)>
@@ -70,7 +70,6 @@ function AcaciaArray.New<T>(array: {T}?, capacity: number?, isFixedCapacity: boo
         IsMutable = if isMutable ~= nil then isMutable else true,
         __brand = "WeepingWillow"
     }
-
     rawset(self, "_Array", array or {})
     rawset(self, "_Metadata", metadata)
     return self
@@ -154,7 +153,7 @@ function AcaciaArray.IsMutable<T>(self: AcaciaArray<T>)
     return self._Metadata.IsMutable
 end
 
-function AcaciaArray.IsAcacia(raw: {[string]: any})
+function AcaciaArray.IsAcacia(raw: {[any]: any})
     if raw["_Metadata"] == nil then
         return false
     end
